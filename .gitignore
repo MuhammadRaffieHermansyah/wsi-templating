@@ -1,2 +1,4 @@
 node_modules/
 catetan.txt
+frontend/assets/vendor/
+frontend/pages/admin/vendor/
