@@ -1,3 +1,30 @@
+<?php
+require_once '../../../backend/koneksi.php';
+require_once '../../../backend/auth.php';
+require_once '../../../backend/session.php';
+
+$db = new Database();
+$conn = $db->getConnection();
+$auth = new Auth($conn);
+
+if ($auth->isLoggedIn()) {
+    header('Location: ' . $_SERVER['HTTP_REFERER']);
+}
+
+// Proses login ketika form disubmit
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $email = $_POST['email'] ?? '';
+    $password = $_POST['password'] ?? '';
+    // Panggil method login
+    if ($auth->login($email, $password)) {
+        // Redirect jika berhasil
+        header("Location: ../admin/");
+        exit;
+    } else {
+        $error = "Username atau Password salah!";
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,7 +54,7 @@
     <div class="container">
 
         <!-- Outer Row -->
-        <div class="row justify-content-center">
+        <div class="row justify-content-center">/
 
             <div class="col-xl-10 col-lg-12 col-md-9">
 
@@ -41,15 +68,26 @@
                                     <div class="text-center">
                                         <h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
                                     </div>
-                                    <form class="user">
+                                    <?php if (isset($error)): ?>
+                                        <div class="alert alert-danger" role="alert">
+                                            <?php echo $error; ?>
+                                        </div>
+                                    <?php endif; ?>
+                                    <?php if (isset($_SESSION['success'])): ?>
+                                        <div class="alert alert-success" role="alert">
+                                            <?php echo $_SESSION['success']; ?>
+                                        </div>
+                                    <?php endif; ?>
+                                    <form class="user" method="POST">
                                         <div class="form-group">
                                             <input type="email" class="form-control form-control-user"
-                                                id="exampleInputEmail" aria-describedby="emailHelp"
-                                                placeholder="Enter Email Address...">
+                                                id="exampleInputEmail" aria-describedby="emailHelp" name="email"
+                                                required placeholder="Enter Email Address...">
                                         </div>
                                         <div class="form-group">
                                             <input type="password" class="form-control form-control-user"
-                                                id="exampleInputPassword" placeholder="Password">
+                                                id="exampleInputPassword" name="password" placeholder="Password"
+                                                required>
                                         </div>
                                         <div class="form-group">
                                             <div class="custom-control custom-checkbox small">
@@ -58,16 +96,16 @@
                                                     Me</label>
                                             </div>
                                         </div>
-                                        <a href="../index.php" class="btn btn-primary btn-user btn-block">
+                                        <button type="submit" name="login" class="btn btn-primary btn-user btn-block">
                                             Login
-                                        </a>
-                                        <hr>
-                                        <a href="index.html" class="btn btn-google btn-user btn-block">
+                                        </button>
+                                        <!-- <hr> -->
+                                        <!-- <a href="index.html" class="btn btn-google btn-user btn-block">
                                             <i class="fab fa-google fa-fw"></i> Login with Google
                                         </a>
                                         <a href="index.html" class="btn btn-facebook btn-user btn-block">
                                             <i class="fab fa-facebook-f fa-fw"></i> Login with Facebook
-                                        </a>
+                                        </a> -->
                                     </form>
                                     <hr>
                                     <div class="text-center">

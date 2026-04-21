@@ -22,15 +22,33 @@
 </head>
 
 <body id="page-top">
+    <?php
+    require_once '../../../backend/koneksi.php';
+    require_once '../../../backend/auth.php';
+    $db = new Database();
+    $conn = $db->getConnection();
+    $auth = new Auth($conn);
+    // Cek apakah user sudah login
+    if (!$auth->isLoggedIn()) {
+        header("Location: auth/login.php");
+        exit;
+    }
+
+    if (isset($_POST['logout'])) {
+        $auth->logout();
+        header("Location: ../auth/login.php");
+        exit;
+    }
+    ?>
 
     <!-- Page Wrapper -->
     <div id="wrapper">
         <?php include 'layouts/sidebar.php'; ?>
         <div id="content-wrapper" class="d-flex flex-column">
             <?php include 'layouts/topbar.php'; ?>
-                <div class="container-fluid">
-                    <?php include 'pages/home.php'; ?>
-                </div>
+            <div class="container-fluid">
+                <?php include 'pages/home.php'; ?>
+            </div>
         </div>
     </div>
 
@@ -52,8 +70,10 @@
                 </div>
                 <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
                 <div class="modal-footer">
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="login.html">Logout</a>
+                    <form method="POST">
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-primary" type="submit" name="logout">Logout</button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -75,7 +95,6 @@
     <!-- Page level custom scripts -->
     <script src="js/demo/chart-area-demo.js"></script>
     <script src="js/demo/chart-pie-demo.js"></script>
-
 </body>
 
 </html>

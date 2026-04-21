@@ -1,14 +1,31 @@
 <?php
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db = "db_kampus";
+class Database
+{
+    // Konfigurasi database
+    private $host = "localhost";
+    private $user = "root";
+    private $pass = "";
+    private $db = "db_kampus";
 
-$koneksi = mysqli_connect($host, $user, $pass, $db);
-
-if (!$koneksi) {
-    die("Koneksi gagal: " . mysqli_connect_error());
+    // Properti untuk koneksi database
+    public $conn;
+    public function __construct()
+    {
+        // Membuat koneksi ke database dengan error handling
+        try {
+            $this->conn = new mysqli(
+                $this->host,
+                $this->user,
+                $this->pass,
+                $this->db
+            );
+        } catch (Exception $e) {
+            die($e->getMessage());
+        }
+    }
+    public function getConnection()
+    {
+        return $this->conn;
+    }
 }
-
-// echo "Koneksi berhasil";
 ?>

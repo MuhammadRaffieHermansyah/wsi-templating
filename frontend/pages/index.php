@@ -28,17 +28,21 @@
 
     <!-- Main CSS File -->
     <link href="../assets/css/main.css" rel="stylesheet">
-
-    <!-- =======================================================
-  * Template Name: Orbit
-  * Template URL: https://bootstrapmade.com/orbit-bootstrap-template/
-  * Updated: Jan 13 2026 with Bootstrap v5.3.8
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
 </head>
 
 <body class="index-page">
+    <?php
+    require_once '../../backend/koneksi.php';
+    require_once '../../backend/auth.php';
+    $db = new Database();
+    $conn = $db->getConnection();
+    $auth = new Auth($conn);
+    // Cek apakah user sudah login
+    if (!$auth->isLoggedIn()) {
+        header("Location: auth/login.php");
+        exit;
+    }
+    ?>
     <?php include 'header.php'; ?>
     <main class="main">
         <?php include 'content.php'; ?>
@@ -63,7 +67,13 @@
 
 <!-- Main JS File -->
 <script src="../assets/js/main.js"></script>
-
+<script>
+    window.onload = function () {
+        if (window.location.href.indexOf('?page=home') === -1) {
+            window.location.href = '?page=home';
+        }
+    }
+</script>
 </body>
 
 </html>

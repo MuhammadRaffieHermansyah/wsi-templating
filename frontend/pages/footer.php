@@ -4,7 +4,7 @@
       <div class="row gy-4">
         <div class="col-lg-3 col-md-6 footer-info">
           <a href="index.html" class="logo d-flex align-items-center mb-4">
-            <span class="sitename">Orbit</span>
+            <span class="sitename">Karbit</span>
           </a>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.</p>
 
