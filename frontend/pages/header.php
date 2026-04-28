@@ -43,15 +43,17 @@
       </ul>
       <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
     </nav>
+
     <?php if (!$auth->isLoggedIn()) { ?>
       <div class="">
         <a class="btn-getstarted" href="auth/login.php">Login</a>
         <a class="btn-getstarted" href="auth/register.php">Register</a>
       </div>
     <?php } else { ?>
-      <div class="">
-        <a class="btn-getstarted" href="auth/logout.php">Logout</a>
-      </div>
+      <!-- <a class="btn-getstarted" href="#" data-toggle="modal" data-target="#logoutModal">Logout</a> -->
+      <a class="btn-getstarted" href="#" data-toggle="modal" data-target="#logoutModal">
+        Logout
+      </a>
     <?php } ?>
 
   </div>

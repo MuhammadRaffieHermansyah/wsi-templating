@@ -1,0 +1,197 @@
+/* Custom Styles for Data Tables and Cards */
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #4e73df 0%, #224abe 100%);
+    --soft-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+    --hover-shadow: 0 0.5rem 2rem 0 rgba(58, 59, 69, 0.15);
+}
+
+/* Card Improvements */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.card-header {
+    background-color: #f8f9fc;
+    border-bottom: 1px solid #e3e6f0;
+    border-top-left-radius: 12px !important;
+    border-top-right-radius: 12px !important;
+    padding: 1rem 1.25rem;
+}
+
+.card-header h6 {
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Table Improvements */
+.table {
+    color: #4e5e7a;
+}
+
+.table thead th {
+    background-color: #f8f9fc;
+    border-bottom: 2px solid #e3e6f0;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #4e73df;
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-top: 1px solid #f1f3f9;
+}
+
+.table-bordered {
+    border: none;
+}
+
+.table-bordered td, .table-bordered th {
+    border-left: none;
+    border-right: none;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(78, 115, 223, 0.03);
+    cursor: pointer;
+}
+
+/* DataTables Overrides */
+.dataTables_wrapper .row:first-child {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Move Length and Filter to the left */
+div.dataTables_wrapper div.dataTables_length,
+div.dataTables_wrapper div.dataTables_filter {
+    display: inline-block;
+    margin-right: 1.5rem;
+    text-align: left !important;
+}
+
+div.dataTables_wrapper div.dataTables_filter {
+    float: none;
+}
+
+div.dataTables_wrapper div.dataTables_filter input {
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #e3e6f0;
+    background-color: #f8f9fc;
+    width: 250px !important;
+    transition: all 0.2s;
+}
+
+div.dataTables_wrapper div.dataTables_filter input:focus {
+    width: 300px !important;
+    background-color: #fff;
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.1);
+    outline: none;
+}
+
+div.dataTables_wrapper div.dataTables_length select {
+    border-radius: 10px;
+    padding: 0.4rem 2rem 0.4rem 0.75rem;
+    border: 1px solid #e3e6f0;
+    background-color: #f8f9fc;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+}
+
+/* Pagination to the right */
+div.dataTables_wrapper div.dataTables_paginate {
+    text-align: right !important;
+    margin-top: 1rem;
+}
+
+div.dataTables_wrapper div.dataTables_paginate ul.pagination {
+    justify-content: flex-end;
+    margin-bottom: 0;
+}
+
+.page-item.active .page-link {
+    background: var(--primary-gradient);
+    border: none;
+    box-shadow: 0 4px 10px rgba(78, 115, 223, 0.3);
+}
+
+.page-link {
+    border-radius: 10px !important;
+    margin: 0 4px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4e73df;
+    border: 1px solid #f1f3f9;
+    background: #fff;
+    transition: all 0.2s;
+}
+
+.page-link:hover {
+    background-color: #f8f9fc;
+    color: #224abe;
+    transform: translateY(-1px);
+}
+
+/* Button & Badge Styling */
+.btn-sm {
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+    box-shadow: 0 4px 12px rgba(78, 115, 223, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(78, 115, 223, 0.3);
+}
+
+.badge-custom {
+    padding: 0.5em 0.8em;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Modal Styling */
+.modal-content {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.modal-header {
+    border-bottom: 1px solid #f1f3f9;
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid #f1f3f9;
+    padding: 1.25rem;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e3e6f0;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.1);
+}

@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         header("Location: ../admin/");
         exit;
     } else {
-        $error = "Username atau Password salah!";
+        $error = "Email atau Password salah!";
     }
 }
 ?>
@@ -54,16 +54,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="container">
 
         <!-- Outer Row -->
-        <div class="row justify-content-center">/
+        <div class="row justify-content-center"> 
 
-            <div class="col-xl-10 col-lg-12 col-md-9">
+            <div class="col-xl-10 col-lg-12 col-md-9 mx-5">
 
-                <div class="card o-hidden border-0 shadow-lg my-5">
+                <div class="card o-hidden border-0 shadow-lg m-5">
                     <div class="card-body p-0">
                         <!-- Nested Row within Card Body -->
-                        <div class="row">
-                            <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
-                            <div class="col-lg-6">
+                        <div class="row mx-5 px-5">
+                            <!-- <div class="col-lg-6 d-none d-lg-block bg-login-image"> -->
+                            <!-- <img class="col-lg-6 d-none d-lg-block bg-login-image" src="../../assets/img/about/about-5.webp"
+                                style="object-fit: cover;" height="100%" class="img-fluid" alt=""> -->
+                            <!-- </div> -->
+                            <div class="col px-0 mx-5">
                                 <div class="p-5">
                                     <div class="text-center">
                                         <h1 class="h4 text-gray-900 mb-4">Welcome Back!</h1>
@@ -75,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                     <?php endif; ?>
                                     <?php if (isset($_SESSION['success'])): ?>
                                         <div class="alert alert-success" role="alert">
-                                            <?php echo $_SESSION['success']; ?>
+                                            <?php echo $_SESSION['success']; unset($_SESSION['success']); ?>
                                         </div>
                                     <?php endif; ?>
                                     <form class="user" method="POST">
